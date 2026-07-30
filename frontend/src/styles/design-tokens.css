@@ -1,0 +1,61 @@
+/* ==========================================
+   CONSOLIDATED DESIGN TOKENS
+   ==========================================
+   Added to close the gap between the tokens declared in core-layout.css
+   and what components actually use. Two problems this addresses:
+
+   1. TYPOGRAPHY SCALE: components each picked their own font-size
+      (0.6875rem, 0.7rem, 0.75rem, 0.8rem, 0.8125rem, 0.85rem, 0.875rem,
+      0.9rem, 0.925rem, 0.9375rem, 0.95rem... 25+ distinct values across
+      the app) instead of sharing a scale. That drift is why the UI can
+      feel subtly inconsistent even though no single screen looks broken.
+      New components should use --text-* below; existing ones can migrate
+      incrementally — nothing here removes the old hardcoded values, so
+      this is additive and non-breaking.
+
+   2. RADIUS SCALE: --radius-sm/md/lg already existed in core-layout.css,
+      but 79+ places hardcoded their own radius (4px, 6px, 8px, 12px,
+      0.875rem, 1.5rem, 9999px...) instead of using them. --radius-xl and
+      --radius-full are added here to cover the two most common hardcoded
+      values (1.5rem cards, 9999px pills) so there's a token for every
+      radius actually in use.
+
+   3. PRIMARY HOVER: --color-primary-hover was a different hue (#ff8c00)
+      from --color-primary (#F28C28), not a shade of it, so hover states
+      visually "jump" color instead of darkening smoothly. Recomputed as
+      a darkened version of the same base hue below. */
+
+:root {
+  /* Typography scale — use these for any new/updated component styles */
+  --text-xs: 0.6875rem;   /* 11px  — meta text, timestamps, badges */
+  --text-sm: 0.75rem;     /* 12px  — secondary labels, captions */
+  --text-base: 0.875rem;  /* 14px  — default body/UI text */
+  --text-md: 0.9375rem;   /* 15px  — emphasized body text */
+  --text-lg: 1.125rem;    /* 18px  — card titles, section headers */
+  --text-xl: 1.5rem;      /* 24px  — page headers */
+  --text-2xl: 2rem;       /* 32px  — hero/display numbers */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Radius scale — extends core-layout.css's --radius-sm/md/lg with the
+     two values components already reach for most often */
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Primary hover/active — a darkened shade of --color-primary rather
+     than a second unrelated hex. Kept without !important so normal CSS
+     cascade/specificity works; only override if a real conflict shows up. */
+  --color-primary-hover: #d97a1f;
+  --color-primary-active: #c76c19;
+}
+
+.dark-theme {
+  /* Slightly lighter shade for dark backgrounds so hover states stay
+     visible against the darker surface colors, same relationship as
+     the light-mode darken-on-hover above. */
+  --color-primary-hover: #ff9d3f;
+  --color-primary-active: #ffab5c;
+}

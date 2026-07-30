@@ -1,0 +1,136 @@
+/* .history, .history-list, .history-item, .history-title, .history-meta,
+   .history-empty, .history-delete-btn are already fully styled (including
+   dark-theme variants) in src/styles/app-sections/core-layout.css — don't
+   redeclare them here, that's what caused the clash. This file only adds
+   what SessionHistory introduces that core-layout.css doesn't have. */
+
+.history-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-surface-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-3);
+  height: 36px;
+  flex-shrink: 0;
+  margin-bottom: var(--space-2);
+}
+
+.history-search-icon { color: var(--color-text-muted); flex-shrink: 0; }
+
+.history-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  width: 100%;
+}
+.history-search-input::placeholder { color: var(--color-text-muted); }
+
+.history-group + .history-group { margin-top: var(--space-3); }
+
+.history-group-label {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  padding: var(--space-1) var(--space-2);
+}
+
+.history-show-more-btn {
+  width: 100%;
+  text-align: left;
+  font-size: var(--font-xs);
+  font-weight: 650;
+  color: var(--color-text-secondary);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.history-show-more-btn:hover,
+.history-show-more-btn:focus-visible {
+  background: var(--color-surface-alt, var(--color-surface-panel));
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+/* core-layout.css only ever styled a single .history-delete-btn absolutely
+   positioned inside .history-item. SessionHistory renders TWO buttons
+   (pin + delete) inside a wrapper — reset them to sit in normal flow inside
+   that wrapper instead of fighting the old absolute positioning. */
+.history-actions {
+  position: absolute !important;
+  top: 0.5rem !important;
+  right: 0.5rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* NOTE: this used to be `:focus-within`, which also matches a plain mouse
+   click on the row (the row itself is tabIndex=0 for keyboard support), so
+   whichever session you last clicked to open kept its icons stuck visible
+   forever. `:has(:focus-visible)` only matches real keyboard focus, so
+   clicking a row to open it no longer pins its icons open — hover still
+   works for mouse users, and Tab/keyboard users still get the icons shown. */
+.history-item:hover .history-actions,
+.history-item:has(:focus-visible) .history-actions {
+  opacity: 1 !important;
+}
+
+.history-actions .history-pin-btn,
+.history-actions .history-delete-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  float: none !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-weight: normal;
+  font-size: inherit;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.history-actions .history-pin-btn:hover { background: var(--color-surface-light); color: var(--color-primary); }
+.history-actions .history-delete-btn:hover { background: var(--color-danger-bg); color: var(--color-danger-text); }
+
+/* Full title, no more truncating "..." — let it wrap across lines instead
+   of being cut off. Actions only show on hover/keyboard-focus now (see
+   .history-actions above), so the title doesn't need permanent right-side
+   clearance for buttons that aren't usually there. */
+.history-title {
+  padding-right: 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word;
+}

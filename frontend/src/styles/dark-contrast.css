@@ -1,0 +1,75 @@
+/* ============================================
+   DARK MODE CONTRAST PASS
+   Targets known WCAG trouble spots. Import last,
+   after tokens.css and theme colors are applied,
+   so these override safely: @import in index.css
+   AFTER '@import ./styles/tokens.css'.
+   ============================================ */
+
+.dark-theme {
+  /* Placeholders were near-invisible at low opacity on dark bg */
+  --placeholder-opacity: 0.55;
+}
+
+.dark-theme ::placeholder {
+  opacity: var(--placeholder-opacity, 0.55);
+}
+
+/* Disabled buttons/inputs need visible contrast, not just faded to black */
+.dark-theme .btn:disabled {
+  opacity: 0.4;
+  background: var(--color-surface-alt);
+  color: var(--color-text-secondary);
+}
+
+/* Borders on dark surfaces tend to vanish — bump visibility */
+.dark-theme .card,
+.dark-theme .composer,
+.dark-theme .input-wrapper,
+.dark-theme .sql-card,
+.dark-theme .md-code-block {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Code blocks: ensure text isn't dim-on-dim */
+.dark-theme .md-code-pre,
+.dark-theme .sql-card-code {
+  color: #e5e7eb;
+}
+.dark-theme .md-inline-code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+}
+
+/* Table zebra/border contrast in dark mode */
+.dark-theme .sql-card-table th,
+.dark-theme .md-table th {
+  background: rgba(255, 255, 255, 0.06);
+}
+.dark-theme .sql-card-table td,
+.dark-theme .md-table td {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Skeleton shimmer too dim to read as "loading" on dark bg */
+.dark-theme .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.06) 25%,
+    rgba(255,255,255,0.14) 50%,
+    rgba(255,255,255,0.06) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Focus rings need to be visible against dark surfaces too */
+.dark-theme .btn:focus-visible,
+.dark-theme .input-wrapper:focus-within {
+  outline-color: var(--color-secondary);
+}
+
+/* Toast shadow disappears on dark bg without a border assist */
+.dark-theme .toast {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

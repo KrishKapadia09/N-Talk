@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* 
+ * Body styling is handled by App.css design system.
+ * Do NOT add body rules here — they conflict with both 
+ * App.css custom properties and Tailwind's preflight reset.
+ */
+

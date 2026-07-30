@@ -1,0 +1,64 @@
+.doc-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.doc-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-light);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.doc-card-info { min-width: 0; flex: 1; }
+
+.doc-card-name {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-card-meta {
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.doc-card-actions {
+  display: flex;
+  border-top: 1px solid var(--color-border);
+}
+
+.doc-card-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: none;
+  border: none;
+  border-right: 1px solid var(--color-border);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.doc-card-action:last-child { border-right: none; }
+.doc-card-action:hover { background: var(--color-surface-light); color: var(--color-text); }
+.doc-card-action-danger:hover { color: #dc2626; background: rgba(220,38,38,0.08); }

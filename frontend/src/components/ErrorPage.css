@@ -1,0 +1,70 @@
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  min-height: 60vh;
+  padding: var(--space-5);
+  gap: var(--space-3);
+}
+
+.error-page-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-light);
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+
+.error-page-title {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.error-page-desc {
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  max-width: 360px;
+  margin: 0 0 var(--space-2) 0;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS — global rules.
+   Import once, e.g. at bottom of index.css:
+   @import './styles/responsive.css';
+   Breakpoints: mobile <640, tablet 640-1024, laptop 1024-1440, wide >1440
+   ============================================ */
+
+/* Tablet and below: sidebar becomes overlay, not fixed column */
+@media (max-width: 1024px) {
+  .settings-page { grid-template-columns: 1fr; }
+  .login-panels-wrapper { flex-direction: column; }
+}
+
+/* Mobile: stack everything, full-width composer, smaller type */
+@media (max-width: 640px) {
+  :root {
+    --font-base: 15px;
+    --space-5: 16px;
+  }
+  .sql-card-table { font-size: var(--font-xs); }
+  .composer { padding: var(--space-2); }
+  .toast-container { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); }
+  .toast { max-width: none; min-width: 0; }
+  .history-title { padding-right: 60px; }
+  .error-page-icon { width: 64px; height: 64px; }
+  .error-page-title { font-size: var(--font-xl); }
+}
+
+/* Wide screens: cap chat/content width so lines don't stretch forever */
+@media (min-width: 1440px) {
+  .md-content, .composer { max-width: 900px; margin-left: auto; margin-right: auto; }
+}

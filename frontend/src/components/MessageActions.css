@@ -1,0 +1,58 @@
+.msg-actions {
+  display: flex;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  margin-top: var(--space-1);
+}
+
+/* Parent message bubble should have `.msg-bubble` class and use this: */
+.msg-bubble:hover .msg-actions,
+.msg-bubble:focus-within .msg-actions {
+  opacity: 1;
+}
+
+.msg-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.msg-action-btn:hover {
+  background: var(--color-surface-light);
+  color: var(--color-text);
+}
+.msg-action-danger:hover {
+  background: rgba(220,38,38,0.1);
+  color: #dc2626;
+}
+
+.msg-action-active-up {
+  color: #16a34a;
+  background: rgba(22,163,74,0.1);
+}
+.msg-action-active-down {
+  color: #dc2626;
+  background: rgba(220,38,38,0.1);
+}
+
+/* ============ Streaming cursor ============ */
+/* Append to end of streaming assistant text: <span class="stream-cursor">▋</span> */
+.stream-cursor {
+  display: inline-block;
+  width: 8px;
+  margin-left: 2px;
+  color: var(--color-primary);
+  animation: stream-blink 1s step-start infinite;
+}
+
+@keyframes stream-blink {
+  50% { opacity: 0; }
+}

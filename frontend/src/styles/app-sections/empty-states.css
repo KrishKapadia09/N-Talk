@@ -1,0 +1,129 @@
+/* ==========================================
+   SQL, CHAT, & DOCUMENT MODE EMPTY STATE THEMES
+   ========================================== */
+
+/* 1. Base Empty State Layout */
+.sql-empty-state, .chat-empty-state, .document-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.sql-empty-header, .chat-empty-header, .document-empty-header {
+  margin-bottom: 1.5rem;
+}
+
+/* Response fade-in, shared by chat / sql / document final render */
+.chat-response-fade-in {
+  animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sql-empty-icon, .chat-empty-icon, .document-empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.25rem;
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* 2. SQL Mode Theme (Orange/Amber) */
+.sql-empty-icon {
+  filter: drop-shadow(0 8px 16px rgba(242, 140, 40, 0.25));
+}
+.sql-empty-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #F28C28, #ffa040);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sql-empty-header p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* 3. Chat Mode Theme (Indigo/Purple) */
+.chat-empty-icon {
+  filter: drop-shadow(0 8px 16px rgba(99, 102, 241, 0.25));
+}
+.chat-empty-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.chat-empty-header p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* 4. Document Mode Theme (Sky-blue/Teal) */
+.document-empty-icon {
+  filter: drop-shadow(0 8px 16px rgba(14, 165, 233, 0.25));
+}
+.document-empty-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.document-empty-header p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* 5. Suggested prompt chips — cheap way to help people who land on a
+   blank composer with no idea what to type. Click fills the input,
+   doesn't auto-send, so they can still edit before sending. */
+.chat-empty-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.chat-empty-suggestion-chip {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt, var(--color-surface-panel));
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.chat-empty-suggestion-chip:hover,
+.chat-empty-suggestion-chip:focus-visible {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+  outline: none;
+}

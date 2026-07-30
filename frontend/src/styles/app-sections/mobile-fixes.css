@@ -1,0 +1,376 @@
+/* ==========================================================================
+   MOBILE-ONLY FIXES
+   Everything in this file is gated behind max-width / touch media queries,
+   so desktop (PC) layout and styling is completely unaffected.
+   Imported LAST in App.css so it wins the cascade at these breakpoints only.
+   ========================================================================== */
+
+/* 0. BUG FIX (iOS Safari only, didn't reproduce in Chrome DevTools mobile
+   emulation): .header-left (brand name) and .header-right (nav tabs) are
+   flex siblings in .app-header. When multiple tabs are present (admin
+   users see Chat/Clients/Access/Users/Analytics/Databases/Prompts —
+   regular users only ever see the single "Chat" button, so they never
+   hit this), .header-right has its own wrap behavior for the tabs, but
+   .header-left has nothing protecting it from being shrunk. Safari's
+   flexbox shrink algorithm handles this differently than Chromium and
+   was squeezing header-left to near-zero width, hiding the "n-Talk" name.
+   Scoped with :has() to only the admin case (2+ tabs) — regular users'
+   single-tab header already lays out fine and is left untouched. */
+@media (max-width: 640px) {
+  .app-header:has(.header-right .nav-btn:nth-child(2)) {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .app-header:has(.header-right .nav-btn:nth-child(2)) .header-left {
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .app-header:has(.header-right .nav-btn:nth-child(2)) .header-right {
+    width: 100%;
+    justify-content: flex-start !important;
+  }
+}
+
+/* 0b. BUG FIX (iOS Safari only): despite .msg-bar-input (and the composer
+   textarea) setting border:none/background:transparent, iOS Safari still
+   paints its own native rounded inset control skin underneath a
+   <textarea> unless appearance is explicitly stripped. That native skin
+   showing through is the "box inside the box" look on focus. Chrome
+   already ignores this by default, which is why it didn't show up in
+   DevTools emulation. */
+@media (max-width: 640px) {
+  .msg-bar-input,
+  .composer-textarea,
+  textarea {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+    background-clip: padding-box;
+  }
+}
+
+/* 1. Message action buttons (copy / edit / regenerate / thumbs) are only
+   revealed on :hover in MessageActions.css. Touch devices have no hover,
+   so these were effectively unreachable on mobile. Show them always on
+   touch, and give them a real tap target. */
+@media (hover: none), (pointer: coarse) {
+  .msg-actions {
+    opacity: 1 !important;
+  }
+
+  .msg-action-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* 2. Same problem for the pin/delete buttons on each sidebar history item —
+   hidden until :hover, unreachable by touch. Reveal on touch and enlarge
+   the hit area slightly. */
+@media (hover: none), (pointer: coarse) {
+  .history-actions {
+    opacity: 1 !important;
+  }
+
+  .history-actions .history-pin-btn,
+  .history-actions .history-delete-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* 3. Any text input / textarea under 16px triggers iOS Safari's
+   auto-zoom-on-focus, which then fails to zoom back out. Force 16px on
+   all form fields below the tablet breakpoint only. */
+@media (max-width: 640px) {
+  .input-field,
+  .composer-textarea,
+  .history-search-input,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* 4b. BUG FIX: .app-header is z-index:40 !important, but the mobile drawer
+   (.sidebar in its fixed/overlay state, and .sidebar-backdrop dimmer) were
+   z-index:30/25 — LOWER than the header. Result: opening the sidebar on
+   mobile left the translucent glass header sitting on top of/inside it,
+   so header content and chat content behind visibly bled through the
+   drawer. Only applies at the width where the drawer becomes an overlay
+   (matches the existing max-width:1024px breakpoint used for this mode). */
+@media (max-width: 1024px) {
+  .sidebar-backdrop {
+    z-index: 41 !important;
+  }
+
+  .sidebar {
+    z-index: 42 !important;
+    /* Backdrop-filter blur combined with the slide-in transform is glitchy
+       on some Chromium builds (the blur doesn't recompute during the
+       transform, letting text behind show through crisply). Use a near-
+       opaque background on mobile instead of relying on the blur to hide
+       content behind the drawer. */
+    background: var(--color-surface) !important;
+  }
+}
+
+/* 4. Sidebar drawer: on very narrow phones the fixed 18rem (288px) width
+   can run edge-to-edge with little/no backdrop showing through, which
+   reads like a full separate page rather than an overlay. Cap it to a
+   sensible share of the viewport instead. Desktop/tablet (>1024px, where
+   the sidebar is docked inline) is untouched. */
+@media (max-width: 480px) {
+  .sidebar {
+    width: 85vw !important;
+    max-width: 320px !important;
+  }
+}
+
+/* 5. Admin panels (clients/users/database/prompts) reuse the same
+   .admin-view-wrapper shell with a fixed 12px margin + 24px padding on
+   every side — on a 375px-wide phone that alone removes ~72px of usable
+   width before any content renders. Tighten it up on small screens. */
+@media (max-width: 640px) {
+  .admin-view-wrapper {
+    margin: 8px !important;
+    padding: 1rem !important;
+    border-radius: 16px !important;
+  }
+
+  .form-container,
+  .create-form,
+  .edit-form {
+    padding: 1rem !important;
+  }
+}
+
+/* 6. Composer attach/send buttons are 36px, right at the minimum
+   recommended touch target — bump slightly and add breathing room from
+   the screen edge on phones. */
+@media (max-width: 640px) {
+  .composer-attach-btn,
+  .composer-send-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* 8. Sidebar drawer close button ("Menu" header) previously used raw
+   Tailwind gray utility classes (including a typo'd border-gray-250 that
+   resolves to nothing) — a plain gray text link that didn't match the
+   app's glass/orange design language anywhere else. Styled to match the
+   rest of the UI (rounded, glass-muted surface, orange accent on hover),
+   using the real X icon instead of a "✕" text glyph. This block only
+   ever renders on mobile (lg:hidden in the JSX), so no width gate needed
+   — it never exists on desktop to be affected. */
+.sidebar-mobile-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.sidebar-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-close-btn:hover,
+.sidebar-close-btn:active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: rgba(249, 115, 22, 0.25);
+}
+
+/* 7. Safety net: a single overflowing element (wide table, long unbroken
+   token, fixed-width chart) shouldn't be able to introduce page-level
+   horizontal scroll/jitter on phones. Desktop keeps native overflow
+   behavior untouched. */
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+
+/* ==========================================================================
+   PHASE 2 MOBILE POLISH
+   ========================================================================== */
+
+/* 9. Data tables (.data-table inside .table-container — Client/User usage
+   breakdown + Error Logs in AnalyticsDashboard) become stacked cards on
+   phones instead of forcing horizontal thumb-scroll. Requires each <td>
+   to carry a data-label attribute (added in AnalyticsDashboard.jsx) so the
+   field name can be reproduced via ::before. Desktop untouched — this
+   whole block is gated at 640px. */
+@media (max-width: 640px) {
+  .table-container {
+    overflow-x: visible;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table,
+  .data-table tbody,
+  .data-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .data-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--color-text-muted);
+    text-align: left;
+    margin-right: auto;
+  }
+}
+
+/* 10. Modals slide up as a bottom sheet on phones instead of floating
+   centered boxes. Desktop (.modal-overlay/.modal-content everywhere:
+   ChangePasswordModal, error-logs, token/prompt modals, UserManagement,
+   DatabaseManagement) untouched above 640px. */
+@media (max-width: 640px) {
+  .modal-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-content,
+  .prompt-modal,
+  .modal-content.error-logs-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 86vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 1.25rem !important;
+    padding-bottom: calc(1.25rem + var(--safe-bottom)) !important;
+    animation: sheetSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+}
+
+@keyframes sheetSlideIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 11. iOS rubber-band bleed: contain scroll to the panel that owns it so
+   hitting the top/bottom edge doesn't bounce the whole page. */
+.content,
+.sidebar,
+.history-list,
+.admin-view-wrapper,
+.table-container,
+.prompt-display,
+.documents-list,
+.drawer-body,
+.msg-bar-input {
+  overscroll-behavior: contain;
+}
+
+/* 12. Kill the ~300ms tap delay / accidental double-tap zoom on every
+   interactive element. */
+button,
+a,
+.nav-btn,
+.mode-btn,
+.msg-action-btn,
+.history-pin-btn,
+.history-delete-btn,
+.sidebar-close-btn,
+.composer-attach-btn,
+.composer-send-btn,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* 13. Short landscape phones (e.g. 375x667 rotated ~ height 375-430px):
+   header + tabs eat too much of the viewport. Tighten up. */
+@media (max-width: 900px) and (max-height: 430px) and (orientation: landscape) {
+  .app-header {
+    min-height: 44px !important;
+    padding: 0.375rem 0.75rem !important;
+    margin: 6px 6px 0 6px !important;
+  }
+
+  .header-left h1 {
+    font-size: 1rem !important;
+  }
+
+  .nav-btn {
+    padding: 0.3rem 0.5rem !important;
+    font-size: 0.7rem !important;
+  }
+
+  .chat-view-container {
+    padding: 6px !important;
+    gap: 6px !important;
+    height: calc(100dvh - 60px) !important;
+  }
+
+  .admin-view-wrapper {
+    margin: 6px !important;
+    padding: 0.75rem !important;
+  }
+}
+
+/* 14. Message actions: on touch, tap the bubble to reveal instead of
+   always-on (was rule #1 above — superseded by this). Toggled via
+   .actions-revealed class added in App.jsx's AssistantMessage. */
+@media (hover: none), (pointer: coarse) {
+  .msg-actions {
+    opacity: 0 !important;
+  }
+
+  .msg-bubble.actions-revealed .msg-actions {
+    opacity: 1 !important;
+  }
+
+  .msg-action-btn {
+    width: 34px;
+    height: 34px;
+  }
+}

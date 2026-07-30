@@ -1,0 +1,252 @@
+/* frontend/src/components/MarkdownContent.css — add this rule near the
+   top, right after the existing .md-content block */
+
+.md-content {
+  /* Isolates this subtree's layout/paint from the rest of the page.
+     When streamed markdown flips structure (a paragraph suddenly
+     becoming a <ul> or <table> as more syntax arrives), the browser
+     only has to reflow/repaint this box, not the whole message list
+     or page — that's what read as "everything on screen re-rendering". */
+  contain: content;
+}
+
+/* --- Paragraphs & lists --- */
+.md-content p { margin: 0 0 var(--space-3) 0; overflow-wrap: anywhere; }
+.md-content p:last-child { margin-bottom: 0; }
+
+.md-content ul, .md-content ol { margin: 0 0 var(--space-3) 0; padding-left: var(--space-5); }
+.md-content ul:last-child, .md-content ol:last-child { margin-bottom: 0; }
+.md-content li { margin: 0 0 var(--space-1) 0; overflow-wrap: anywhere; }
+.md-content li > p { margin: 0; }
+.md-content li + li { margin-top: var(--space-1); }
+.md-content ul ul, .md-content ul ol,
+.md-content ol ul, .md-content ol ol { margin: var(--space-1) 0 0 0; }
+
+/* GFM task lists */
+.md-content li.task-list-item { list-style: none; margin-left: calc(-1 * var(--space-4)); }
+.md-content input[type="checkbox"] {
+  margin-right: var(--space-2);
+  accent-color: var(--color-primary);
+  transform: translateY(1px);
+}
+
+/* --- Headings --- */
+.md-content h1, .md-content h2, .md-content h3,
+.md-content h4, .md-content h5, .md-content h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-text);
+}
+.md-content h1 { font-size: var(--text-xl); margin: var(--space-5) 0 var(--space-3) 0; }
+.md-content h2 { font-size: var(--text-lg); margin: var(--space-5) 0 var(--space-3) 0; }
+.md-content h3 { font-size: var(--text-md); font-weight: var(--font-weight-bold); margin: var(--space-4) 0 var(--space-2) 0; }
+.md-content h4, .md-content h5, .md-content h6 {
+  font-size: var(--text-base);
+  margin: var(--space-3) 0 var(--space-2) 0;
+}
+.md-content > h1:first-child, .md-content > h2:first-child, .md-content > h3:first-child,
+.md-content > h4:first-child, .md-content > h5:first-child, .md-content > h6:first-child {
+  margin-top: 0;
+}
+
+/* --- Inline emphasis --- */
+.md-content strong { font-weight: var(--font-weight-semibold); }
+.md-content del { color: var(--color-text-secondary); }
+
+/* --- Blockquote --- */
+.md-content blockquote {
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface-light);
+  color: var(--color-text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.md-content blockquote p:last-child { margin-bottom: 0; }
+
+.md-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-5) 0;
+}
+
+/* --- Links --- */
+.md-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.md-link:hover { color: var(--color-primary-hover); }
+
+.md-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--space-2) 0;
+  display: block;
+}
+
+/* --- Inline code --- */
+.md-inline-code {
+  background: var(--color-surface-light);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* --- Code block --- */
+.md-code-block {
+  margin: var(--space-3) 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-panel);
+  box-shadow: var(--shadow-1);
+}
+
+.md-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-light);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.md-code-lang {
+  font-size: var(--text-xs);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.md-code-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.md-code-copy:hover { color: var(--color-text); background: var(--color-surface-alt); }
+.md-code-copy.md-code-copied { color: var(--color-primary); }
+
+.md-code-pre {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  line-height: var(--lh-loose);
+  background: var(--color-surface-panel);
+  scrollbar-width: thin;
+}
+.md-code-pre code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.md-code-collapsed {
+  max-height: 420px;
+  overflow-y: hidden;
+  position: relative;
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.md-code-expand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  justify-content: center;
+  padding: var(--space-2);
+  background: var(--color-surface-light);
+  border: none;
+  border-top: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.md-code-expand:hover { background: var(--color-surface-alt); }
+
+/* --- Mermaid --- */
+.md-mermaid {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4);
+  margin: var(--space-3) 0;
+  background: var(--color-surface-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+/* frontend/src/components/MarkdownContent.css — REPLACE the existing
+   "--- Tables ---" block with this */
+
+/* --- Tables --- */
+.md-table-wrap {
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+.md-table {
+  width: 100%;
+  /* Was table-layout: auto with no floor — the browser would rather crush
+     every column to near-zero width (wrapping text one character at a
+     time, see screenshot) than let the table exceed its container.
+     min-width forces it to hit that floor and scroll horizontally
+     instead, which is what .md-table-wrap's overflow-x:auto is for. */
+  min-width: 100%;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-base);
+}
+.md-table th, .md-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  text-align: left;
+  /* was overflow-wrap: anywhere — that let the layout break mid-word to
+     avoid ever growing past the container, which is exactly what caused
+     the crushed columns. break-word only breaks a token when it truly
+     has nowhere else to go (e.g. a long URL), never a normal word. */
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 9ch;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+/* First column tends to hold short values (years, IDs, labels) — don't let
+   the table shrink it to the point the value itself wraps mid-word. */
+.md-table th:first-child, .md-table td:first-child {
+  white-space: nowrap;
+  width: 1%;
+  min-width: 0;
+}
+.md-table th:last-child, .md-table td:last-child { border-right: none; }
+.md-table tr:last-child td { border-bottom: none; }
+.md-table th {
+  background: var(--color-surface-light);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+.md-table tbody tr:hover { background: var(--color-surface-light); }
+
+.md-fallback { white-space: pre-wrap; margin: 0; }

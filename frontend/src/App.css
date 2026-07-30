@@ -1,0 +1,15 @@
+/* App.css was a single 5,198-line file. Split into section files under
+   ./styles/app-sections/ for maintainability -- imported here in the exact
+   same order they appeared in the original file, so cascade/specificity
+   behavior is unchanged. App.jsx still just does `import './App.css'`,
+   nothing else needs to change. */
+
+@import "./styles/design-tokens.css";
+@import "./styles/app-sections/core-layout.css";
+@import "./styles/app-sections/login-page.css";
+@import "./styles/app-sections/message-bar.css";
+@import "./styles/app-sections/admin.css";
+@import "./styles/app-sections/admin-dropdown.css";
+@import "./styles/app-sections/empty-states.css";
+@import "./styles/app-sections/analytics-toggle.css";
+@import "./styles/app-sections/mobile-fixes.css";

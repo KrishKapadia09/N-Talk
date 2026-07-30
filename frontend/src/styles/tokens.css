@@ -1,0 +1,86 @@
+/* ============================================
+   DESIGN TOKENS — single source of truth
+   Every component reads from here. No raw hex,
+   no raw px spacing anywhere else in codebase.
+   ============================================ */
+
+:root {
+  /* --- Spacing (8px system) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* --- Radius --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Shadow (elevation scale) --- */
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-2: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-3: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-4: 0 16px 48px rgba(0,0,0,0.16);
+
+  /* --- Transition --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  /* --- Typography scale --- */
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+  --font-2xl: 28px;
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+  --lh-loose: 1.7;
+
+  /* --- Z-index scale --- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* --- Component sizing --- */
+  --btn-height-sm: 32px;
+  --btn-height-md: 40px;
+  --btn-height-lg: 48px;
+  --input-height: 44px;
+  --sidebar-width: 280px;
+  --sidebar-width-collapsed: 64px;
+  --avatar-sm: 28px;
+  --avatar-md: 36px;
+}
+
+/* ============================================
+   Component-level tokens (mapped onto theme
+   colors set by ThemeContext at --color-*)
+   These give semantic names so components never
+   read --color-primary etc directly for structural roles.
+   ============================================ */
+:root {
+  --btn-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-2);
+  --card-shadow-hover: var(--shadow-3);
+  --input-radius: var(--radius-md);
+  --modal-radius: var(--radius-xl);
+  --toast-radius: var(--radius-md);
+  --bubble-radius: var(--radius-lg);
+}

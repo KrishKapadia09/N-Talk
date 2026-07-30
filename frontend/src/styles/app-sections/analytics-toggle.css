@@ -1,0 +1,55 @@
+/* ==========================================
+   ANALYTICS VIEW TOGGLE UPGRADES
+   ========================================== */
+.analytics-view-toggle {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-left: 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.dark-theme .analytics-view-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.02);
+}
+
+.analytics-toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 16px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all 0.2s ease;
+}
+
+.analytics-toggle-btn.active {
+  background: var(--color-bg-base) !important;
+  color: var(--color-primary) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.analytics-toggle-btn:hover:not(.active) {
+  color: var(--color-text-primary);
+}
+
+/* Sidebar Toggle Button for Mobile/Tablet overlay */
+.sidebar-toggle-btn {
+  display: block;
+}
+
+@media (min-width: 1025px) {
+  .sidebar-toggle-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sidebar-open .sidebar-toggle-btn {
+    display: none !important;
+  }
+}
