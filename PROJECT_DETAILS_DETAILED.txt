@@ -1,0 +1,768 @@
+﻿PROJECT DETAILS DETAILED REFERENCE
+Generated On: 2026-05-28
+
+This document is intended as an AI handoff guide. It is deliberately verbose and organized around the repository structure, major code paths, runtime configuration, and the main responsibilities of each module.
+
+============================================================
+1) PROJECT OVERVIEW
+============================================================
+This repository implements a full-stack AI chatbot platform with document Q&A, SQL generation/execution, chart generation, OCR-assisted ingestion, admin management, and scoped access control for internal users and external clients.
+
+The system is centered on these modes:
+1. Document mode: upload a file, chunk it, embed it, retrieve relevant text, and answer with RAG.
+2. SQL mode: turn a natural-language question into SQL, validate it, optionally execute it, and return rows and charts.
+3. General chat mode: return a conversational response using the configured model and prompt stack.
+4. Admin mode: manage users, clients, databases, datasets, prompts, analytics, and permissions.
+
+The frontend is a React/Vite application. The backend is a FastAPI API with async SQLAlchemy, PostgreSQL, pgvector, and OCR utilities. The repo also contains scripts for validation, migration, inspection, debugging, and benchmark tasks.
+
+============================================================
+2) TECHNOLOGY STACK
+============================================================
+Frontend runtime:
+- React 19
+- Vite 7
+- Axios
+- React Router DOM
+- Redux Toolkit and Redux
+- Recharts
+- React Markdown and remark-gfm
+- Lucide React
+- Tailwind CSS 4 toolchain
+
+Backend runtime:
+- FastAPI 0.135
+- Uvicorn 0.41
+- SQLAlchemy 2 async stack
+- asyncpg
+- PostgreSQL
+- pgvector
+- Pydantic 2 and pydantic-settings
+- python-dotenv
+
+Document and OCR stack:
+- PyPDF2
+- pypdf
+- pdfplumber
+- python-docx
+- pdf2image
+- pytesseract
+- Pillow
+
+Analytics and data stack:
+- Pandas
+- Plotly
+- SQL parsing/inspection helpers
+
+Operational/runtime dependencies:
+- A local `.env` in `backend/`
+- A running PostgreSQL instance
+- A model endpoint compatible with the configured Ollama-style service layer
+- Tesseract OCR when scanned PDFs are processed
+
+============================================================
+3) REPOSITORY TREE
+============================================================
+Root files and folders:
+- PROJECT_DETAILS_DETAILED.txt
+- backend/
+- data/
+- frontend/
+- logs/
+
+Backend top-level tree:
+- backend/.env
+- backend/requirements.txt
+- backend/setup.py
+- backend/full_db_schema.txt
+- backend/CLIENT_MASTER_GUIDE.md
+- backend/OCR_SETUP_GUIDE.md
+- backend/check_backend_startup.py
+- backend/check_db_counts.py
+- backend/check_schema_access_mode.py
+- backend/debug_pdf_extraction.py
+- backend/embedding_benchmark.py
+- backend/execute_repaired_queries.py
+- backend/inspect_sql_schema.py
+- backend/apply_sql_migration.py
+- backend/test_db_connection.py
+- backend/test_ocr_setup.py
+- backend/test_repairs.py
+- backend/test_sql_service.py
+- backend/update_internal_db_schema.py
+- backend/validate_rag_pipeline.py
+- backend/scratch_count_rows.py
+- backend/scratch_inspect.py
+- backend/scratch_inspect_db.py
+- backend/scratch_inspect_db_prompts.py
+- backend/sql/
+- backend/data/
+- backend/app/
+
+Backend SQL scripts:
+- backend/sql/init_database.sql
+- backend/sql/migrate_analytics.sql
+- backend/sql/migrate_clients.sql
+- backend/sql/migrate_dataset_access_modes.sql
+- backend/sql/migrate_db_prompts.sql
+- backend/sql/migrate_db_prompts_ENHANCED.sql
+- backend/sql/migrate_dynamic_databases.sql
+- backend/sql/migrate_internal_users.sql
+- backend/sql/migrate_system_prompts.sql
+- backend/sql/migrate_to_sessions.sql
+
+Backend app package:
+- backend/app/main.py
+- backend/app/api/
+- backend/app/core/
+- backend/app/db/
+- backend/app/models/
+- backend/app/services/
+- backend/app/utils/
+
+Backend API modules:
+- backend/app/api/platform.py
+- backend/app/api/v1/auth.py
+- backend/app/api/v1/chat.py
+- backend/app/api/v1/sql.py
+- backend/app/api/v1/documents.py
+- backend/app/api/v1/chart.py
+- backend/app/api/v1/admin.py
+
+Backend core modules:
+- backend/app/core/config.py
+
+Backend DB modules:
+- backend/app/db/base.py
+- backend/app/db/session.py
+
+Backend models:
+- backend/app/models/analytics.py
+- backend/app/models/chart.py
+- backend/app/models/client.py
+- backend/app/models/database_master.py
+- backend/app/models/dataset_access.py
+- backend/app/models/db_prompt.py
+- backend/app/models/document.py
+- backend/app/models/internal_db_config.py
+- backend/app/models/internal_user.py
+- backend/app/models/session.py
+- backend/app/models/system_prompt.py
+
+Backend services:
+- backend/app/services/access_policy_service.py
+- backend/app/services/analytics_service.py
+- backend/app/services/client_service.py
+- backend/app/services/database_service.py
+- backend/app/services/dataset_service.py
+- backend/app/services/db_prompt_service.py
+- backend/app/services/decision_service.py
+- backend/app/services/document_service.py
+- backend/app/services/internal_user_service.py
+- backend/app/services/ocr_service.py
+- backend/app/services/ollama_service.py
+- backend/app/services/rag_service.py
+- backend/app/services/session_service.py
+- backend/app/services/sql_service.py
+- backend/app/services/system_prompt_service.py
+
+Backend utils:
+- backend/app/utils/client_auth.py
+- backend/app/utils/client_config.py
+- backend/app/utils/errors.py
+- backend/app/utils/prompt_change.py
+- backend/app/utils/prompts.py
+- backend/app/utils/sql_validator.py
+
+Frontend top-level tree:
+- frontend/package.json
+- frontend/vite.config.js
+- frontend/eslint.config.js
+- frontend/index.html
+- frontend/README.md
+- frontend/migrate_admin.py
+- frontend/migrate_analytics.py
+- frontend/migrate_app.py
+- frontend/migrate_others.py
+- frontend/revert_all.py
+- frontend/public/
+- frontend/src/
+
+Frontend source tree:
+- frontend/src/main.jsx
+- frontend/src/App.jsx
+- frontend/src/App.css
+- frontend/src/index.css
+- frontend/src/assets/
+- frontend/src/components/
+- frontend/src/context/
+- frontend/src/styles/
+- frontend/src/utils/
+
+Frontend components:
+- frontend/src/components/LoginPage.jsx
+- frontend/src/components/DocumentUpload.jsx
+- frontend/src/components/DatabaseManagementPanel.jsx
+- frontend/src/components/ClientManagementPanel.jsx
+- frontend/src/components/ChartRenderer.jsx
+- frontend/src/components/ChangePasswordModal.jsx
+- frontend/src/components/AnalyticsDashboard.jsx
+- frontend/src/components/SidebarUserProfile.jsx
+- frontend/src/components/PromptManagementPanel.jsx
+- frontend/src/components/MarkdownContent.jsx
+- frontend/src/components/UserManagementPanel.jsx
+- frontend/src/components/ThemeToggle.jsx
+- frontend/src/components/UserProfile.jsx
+
+Frontend context:
+- frontend/src/context/ThemeContext.jsx
+
+============================================================
+4) BACKEND ENTRY POINT AND BOOTSTRAP
+============================================================
+Main backend bootstrap file:
+- backend/app/main.py
+
+Responsibilities:
+- Create the FastAPI app
+- Configure logging
+- Load settings from `backend/.env`
+- Add CORS middleware
+- Register all routers
+- Expose root, health, and info endpoints
+- Handle custom application errors
+- Handle uncaught exceptions
+
+Observed behavior from the code:
+- The app supports both root deployment and `/Ai-Chatbot` subpath deployment.
+- It registers the same API routers under both prefixes.
+- Health and metadata routes are available both with and without the deployment prefix.
+- The root endpoint reports version and docs location.
+
+Key route families registered in `main.py`:
+- auth
+- sql
+- chat
+- chart
+- documents
+- admin
+- platform
+
+============================================================
+5) BACKEND CONFIGURATION
+============================================================
+Main settings file:
+- backend/app/core/config.py
+
+Important settings currently defined there:
+- API_TITLE: AI Chatbot API
+- API_VERSION: 1.0.0
+- OLLAMA_BASE_URL: http://localhost:11434
+- OLLAMA_API_KEY: configured value loaded from `.env`
+- OLLAMA_MODEL_NAME: gpt-oss:120b-cloud
+- EMBEDDING_MODEL_NAME: nomic-embed-text
+- DATABASE_URL: PostgreSQL async URL
+- MAX_SQL_ROWS: 1000
+- MAX_UI_ROWS: 100
+- SQL_TIMEOUT: 30
+- MAX_QUERY_LENGTH: 5000
+- UPLOAD_DIR: backend/data/documents
+- MAX_UPLOAD_SIZE: 50 MB
+- ALLOWED_EXTENSIONS: .pdf, .txt, .docx
+- CHUNK_SIZE: 1500
+- CHUNK_OVERLAP: 400
+- MIN_CHUNK_SIZE: 100
+- RETRIEVAL_K: 50
+- SIMILARITY_THRESHOLD: 0.2
+- MIN_SIMILARITY_THRESHOLD: 0.15
+- MAX_CONTEXT_LENGTH: 10000
+- MAX_CONTEXT_MESSAGES: 10
+- DOC_QA_TEMPERATURE: 0.3
+- CHAT_TEMPERATURE: 0.7
+- SQL_TEMPERATURE: 0.2
+- CHART_CONFIG_TEMPERATURE: 0.1
+- MAX_TOKENS_SQL: 2048
+- MAX_TOKENS_CHART_CONFIG: 1024
+- ENABLE_OCR: True
+- OCR_LANGUAGE: eng
+- OCR_DPI: 300
+- OCR_WORKERS: 4
+- OCR_MIN_TEXT_LENGTH: 100
+- EMBEDDING_DIMENSIONS: 768
+- SESSION_TTL_HOURS: 24
+- SERVER_HOST: 0.0.0.0
+- SERVER_PORT: 8000
+- LOG_LEVEL: INFO
+- ENVIRONMENT: development
+- DEBUG: True
+
+Notable configuration behavior:
+- `backend/.env` is always loaded explicitly from the backend root.
+- Relative upload paths are normalized against the backend directory.
+- CORS is configured for localhost and private-network development hosts.
+
+============================================================
+6) BACKEND API MAP
+============================================================
+Auth API:
+- backend/app/api/v1/auth.py
+- router: APIRouter
+- login endpoint: POST /login
+- logout endpoint: POST /logout
+- current user endpoint: GET /me
+- change password endpoint: POST /change-password
+
+Chat API:
+- backend/app/api/v1/chat.py
+- router: APIRouter
+- create session: POST /sessions
+- list sessions: GET /sessions
+- list messages: GET /sessions/{session_id}/messages
+- delete session: DELETE /sessions/{session_id}
+- update session title: PUT /sessions/{session_id}
+- general chat: POST /general
+- query-only chat: POST /query-only
+
+SQL API:
+- backend/app/api/v1/sql.py
+- router: APIRouter
+- SQL generation: POST /generate
+- SQL execution: POST /execute
+
+Documents API:
+- backend/app/api/v1/documents.py
+- router: APIRouter
+- upload document: POST /upload
+- list documents: GET /
+- delete document: DELETE /{document_id}
+- document Q&A: POST /ask
+
+Chart API:
+- backend/app/api/v1/chart.py
+- router: APIRouter
+- chart generation: POST /generate
+
+Admin API:
+- backend/app/api/v1/admin.py
+- router: APIRouter
+- clients CRUD and token regeneration
+- analytics dashboards and usage endpoints
+- db prompts CRUD
+- system prompts CRUD
+- internal users CRUD and password reset
+- databases CRUD
+- datasets list/create
+- dataset access grant/revoke/list
+
+Platform API:
+- backend/app/api/platform.py
+- general platform/support endpoints
+
+============================================================
+7) DATA MODEL MAP
+============================================================
+Database base and session:
+- backend/app/db/base.py
+- backend/app/db/session.py
+
+Core entities:
+- InternalUser: platform user with role/active status/auth data
+- ChatSession: session container for conversations
+- ChatMessage: individual chat message entries
+- Document: uploaded file metadata and ownership
+- DocumentChunk: chunked text for retrieval and embeddings
+- DBPrompt: database-specific prompt template storage
+- SystemPrompt: system prompt template storage
+- ClientMaster: external client metadata and token access
+- DatabaseMaster: configured database metadata
+- InternalDBConfig: per-database connection/config details
+- Dataset: logical data boundary for access and retrieval
+- InternalUserDatasetAccess: user-to-dataset permission mapping
+- APIUsageAnalytics: analytics/usage tracking
+- ChartDetails and ChartConfig: chart payload models
+
+What the data model supports:
+- Session-scoped conversations
+- Document-based retrieval and QA
+- SQL prompt storage and admin editing
+- Client token access and tenant-style scoping
+- Internal user dataset permissions
+- Usage analytics and error log reporting
+
+============================================================
+8) SERVICE LAYER MAP
+============================================================
+Access control:
+- backend/app/services/access_policy_service.py
+- can_read_dataset
+- can_write_dataset
+- list_user_dataset_ids
+- list_user_writable_dataset_ids
+
+Analytics:
+- backend/app/services/analytics_service.py
+- track_api_usage
+- get_client_analytics
+- get_client_dashboard_stats
+- get_all_clients_stats
+- get_user_dashboard_stats
+- get_all_users_stats
+- get_error_logs
+
+Clients:
+- backend/app/services/client_service.py
+- get_client_by_token
+- get_client_by_name
+- get_client_by_id
+- get_all_clients
+- create_client
+- update_client
+- delete_client
+- deactivate_client
+- regenerate_security_token
+- toggle_client_status
+
+Databases:
+- backend/app/services/database_service.py
+- get_all_databases
+- get_database_by_id
+- create_database
+- update_database
+- delete_database
+- get_internal_config_by_master_id
+
+Datasets:
+- backend/app/services/dataset_service.py
+- get_dataset
+- ensure_client_default_dataset
+
+DB prompts:
+- backend/app/services/db_prompt_service.py
+- get_by_database_type
+- get_by_id
+- list_all
+- create
+- update
+- delete
+
+Decision/orchestration:
+- backend/app/services/decision_service.py
+- normalizes model output
+- extracts JSON blocks from model responses
+- falls back to safe structured output when needed
+- combines SQL evidence and RAG evidence into decision payloads
+
+Documents and embeddings:
+- backend/app/services/document_service.py
+- generate_embedding
+- generate_embeddings_batch
+- extract_text_from_pdf
+- extract_text_from_txt
+- extract_text
+- extract_text_with_ocr
+- chunk_text
+
+Internal users:
+- backend/app/services/internal_user_service.py
+- create_user
+- get_user_by_id
+- get_user_by_email
+- authenticate
+- get_all_users
+- update_user
+- reset_password
+- deactivate_user
+- delete_user
+
+OCR:
+- backend/app/services/ocr_service.py
+- check_tesseract_availability
+- extract_text_from_image
+- extract_text_from_pdf_ocr
+- extract_text_from_pdf_ocr_async
+- extract_text_from_images_async
+- extract_with_hybrid_approach
+- cleanup
+
+LLM access:
+- backend/app/services/ollama_service.py
+- generate
+
+RAG:
+- backend/app/services/rag_service.py
+- retrieve_similar_chunks
+- answer_question
+- store_chunks
+- save_document_metadata
+- delete_document
+
+Sessions:
+- backend/app/services/session_service.py
+- create_session
+- list_sessions
+- get_session
+- list_messages
+- save_message
+- update_session_title
+- delete_session
+
+SQL:
+- backend/app/services/sql_service.py
+- generate_sql
+- execute_sql
+- generate_chart_config
+- repair common schema mismatches
+- serialize result rows
+
+System prompts:
+- backend/app/services/system_prompt_service.py
+- get_by_type
+- get_by_id
+- list_all
+- create
+- update
+- delete
+
+============================================================
+9) UTILITY LAYER MAP
+============================================================
+Utility modules:
+- backend/app/utils/client_auth.py
+- backend/app/utils/client_config.py
+- backend/app/utils/errors.py
+- backend/app/utils/prompt_change.py
+- backend/app/utils/prompts.py
+- backend/app/utils/sql_validator.py
+
+What these utilities are for:
+- Client authentication and authorization helpers
+- Client configuration helpers
+- Custom API exception types
+- Prompt editing / update tracking
+- Prompt assembly and formatting
+- SQL validation and safety checks
+
+============================================================
+10) FRONTEND ENTRY POINTS
+============================================================
+Main React entry point:
+- frontend/src/main.jsx
+
+Observed behavior:
+- Imports global styles
+- Wraps the app in `ThemeProvider`
+- Renders `App` inside `StrictMode`
+
+Main application shell:
+- frontend/src/App.jsx
+
+Observed responsibilities:
+- Handles auth state and session recovery
+- Requests `/auth/me` on startup
+- Loads sessions and documents when a user is authenticated
+- Manages mode switching between chat, SQL, document, and admin-related views
+- Uses lazy-loaded panels for major features
+- Routes requests to the backend using the API base URL helper
+- Maintains message history, charts, uploaded documents, and session IDs in local state
+
+Styling entry points:
+- frontend/src/index.css
+- frontend/src/App.css
+
+Theme context:
+- frontend/src/context/ThemeContext.jsx
+
+============================================================
+11) FRONTEND COMPONENT MAP
+============================================================
+Components and their roles:
+- LoginPage.jsx: login form and auth entry
+- DocumentUpload.jsx: document upload UI and file handling
+- DatabaseManagementPanel.jsx: database admin panel
+- ClientManagementPanel.jsx: client admin panel
+- ChartRenderer.jsx: chart visualization rendering
+- ChangePasswordModal.jsx: password update UI
+- AnalyticsDashboard.jsx: metrics and analytics dashboard
+- SidebarUserProfile.jsx: sidebar identity/profile area
+- PromptManagementPanel.jsx: system prompt management UI
+- MarkdownContent.jsx: formatted markdown rendering
+- UserManagementPanel.jsx: internal user administration
+- ThemeToggle.jsx: theme switching control
+- UserProfile.jsx: profile details and user UI
+
+Design note:
+- The frontend is intentionally split into many feature panels because the main app shell orchestrates a multi-mode workflow, not a simple static page.
+
+============================================================
+12) IMPORTANT CODE PATHS
+============================================================
+Key backend source files to understand first:
+- backend/app/main.py
+- backend/app/core/config.py
+- backend/app/api/v1/auth.py
+- backend/app/api/v1/chat.py
+- backend/app/api/v1/sql.py
+- backend/app/api/v1/documents.py
+- backend/app/api/v1/admin.py
+- backend/app/services/sql_service.py
+- backend/app/services/rag_service.py
+- backend/app/services/document_service.py
+- backend/app/services/ocr_service.py
+- backend/app/services/analytics_service.py
+- backend/app/services/access_policy_service.py
+
+Key frontend source files to understand first:
+- frontend/src/main.jsx
+- frontend/src/App.jsx
+- frontend/src/context/ThemeContext.jsx
+- frontend/src/components/LoginPage.jsx
+- frontend/src/components/DocumentUpload.jsx
+- frontend/src/components/ChartRenderer.jsx
+- frontend/src/components/AnalyticsDashboard.jsx
+
+Key script files for maintenance and debugging:
+- backend/validate_rag_pipeline.py
+- backend/execute_repaired_queries.py
+- backend/inspect_sql_schema.py
+- backend/check_backend_startup.py
+- backend/test_sql_service.py
+- backend/test_ocr_setup.py
+- backend/test_db_connection.py
+- backend/debug_pdf_extraction.py
+- backend/embedding_benchmark.py
+- backend/check_schema_access_mode.py
+
+============================================================
+13) CORE WORKFLOWS
+============================================================
+Document ingestion flow:
+1. Upload file from the frontend.
+2. Backend validates file type and size.
+3. Text extraction runs using PDF/TXT/DOCX logic.
+4. OCR is used if the file is scanned or extraction is weak.
+5. Text is chunked.
+6. Embeddings are generated.
+7. Chunks and metadata are stored in the database.
+
+Document Q&A flow:
+1. User asks a document question.
+2. Access policy is checked.
+3. Query embedding is generated.
+4. Relevant chunks are retrieved.
+5. The model is called with retrieved context.
+6. The answer is returned to the frontend.
+
+SQL generation flow:
+1. User asks a natural-language data question.
+2. The backend builds a SQL prompt.
+3. The model generates SQL.
+4. SQL is validated and repaired when needed.
+5. If allowed, the query executes.
+6. Result rows and optional chart config are returned.
+
+General chat flow:
+1. User sends a conversational prompt.
+2. Context from recent messages is included.
+3. The model generates a response.
+4. The reply is stored in session history.
+
+Query-only flow:
+1. A client sends a query without execution privileges.
+2. The backend returns a structured response contract without DB execution.
+
+============================================================
+14) AUTHENTICATION AND AUTHORIZATION MODEL
+============================================================
+There are two major user classes:
+- Internal users
+- External API clients
+
+Internal users:
+- Authenticate through the internal auth flow
+- Can be admin or non-admin
+- Can be assigned dataset access
+- Can manage prompts, databases, and access mappings if permitted
+
+External clients:
+- Authenticate through client token-based logic
+- Are mapped to a client-specific dataset and capabilities
+- Can be active/inactive and can have tokens regenerated
+
+Access principle:
+- Authentication is not enough by itself. Dataset ownership and access policy checks determine what a request can do.
+
+============================================================
+15) OCR AND DOCUMENT PROCESSING
+============================================================
+The document pipeline supports OCR for scanned or image-based PDFs.
+
+The OCR path uses:
+- Page rendering to images
+- Tesseract OCR for text recognition
+- Async and parallel processing for efficiency
+- Hybrid extraction to combine OCR and normal extraction when helpful
+
+This is important because many real-world PDFs are not text-native and would otherwise be poor RAG inputs.
+
+============================================================
+16) CONFIGURATION VALUES THAT CHANGE BEHAVIOR
+============================================================
+The most important runtime knobs are:
+- LLM model and endpoint
+- Embedding model
+- Database URL and pool sizes
+- SQL row limits and timeouts
+- Upload size and allowed file types
+- Chunk size, overlap, and retrieval thresholds
+- OCR settings and Tesseract path
+- Response token limits
+- Session TTL
+- Logging level and environment mode
+
+This means the codebase is strongly environment-driven and can behave differently in development, staging, and production without code changes.
+
+============================================================
+17) FILES THAT CONTAIN HIGH-VALUE REFERENCE INFORMATION
+============================================================
+If the goal is to orient an AI quickly, these files are the highest-value context sources:
+- backend/app/main.py
+- backend/app/core/config.py
+- backend/app/api/v1/auth.py
+- backend/app/api/v1/chat.py
+- backend/app/api/v1/sql.py
+- backend/app/api/v1/documents.py
+- backend/app/api/v1/chart.py
+- backend/app/api/v1/admin.py
+- backend/app/services/rag_service.py
+- backend/app/services/sql_service.py
+- backend/app/services/document_service.py
+- backend/app/services/ocr_service.py
+- backend/app/services/access_policy_service.py
+- frontend/src/App.jsx
+- frontend/src/main.jsx
+- frontend/src/context/ThemeContext.jsx
+
+Additional knowledge files already in the repo:
+- backend/CLIENT_MASTER_GUIDE.md
+- backend/OCR_SETUP_GUIDE.md
+- backend/full_db_schema.txt
+
+============================================================
+18) RECOMMENDED AI READING ORDER
+============================================================
+If another AI needs to understand this repo, the best order is:
+1. Read this file.
+2. Read backend/app/core/config.py.
+3. Read backend/app/main.py.
+4. Read the API routers in backend/app/api/v1/.
+5. Read backend/app/services/sql_service.py and backend/app/services/rag_service.py.
+6. Read frontend/src/main.jsx and frontend/src/App.jsx.
+7. Read the component files for the user-facing panels.
+8. Read backend/full_db_schema.txt if schema detail is required.
+
+============================================================
+19) CURRENT PROJECT STATE SUMMARY
+============================================================
+The repository is a modular enterprise-style chatbot system with a React/Vite frontend, a FastAPI backend, a layered service architecture, OCR-assisted document ingestion, SQL generation/execution, analytics, prompt management, and scoped access control. The codebase is structured enough that an AI can work effectively if it first understands the route map, service map, and configuration map.
+
+END OF FILE
