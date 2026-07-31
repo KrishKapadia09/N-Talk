@@ -1,0 +1,413 @@
+
+--- TABLE: action_jobs ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'action_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'status', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'payload_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'result_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'error_message', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: alert_events ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'rule_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'severity', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'title', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'message', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'context_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: alert_rules ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'metric_key', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'condition', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'threshold_value', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'metadata_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: api_keys ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'key_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'key_prefix', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'key_hash', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'expires_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'last_used_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'created_by_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: api_usage_analytics ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'client_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'endpoint', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'method', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'query_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'status_code', 'data_type': 'integer', 'is_nullable': 'NO'}
+{'column_name': 'response_time_ms', 'data_type': 'double precision', 'is_nullable': 'NO'}
+{'column_name': 'rows_affected', 'data_type': 'integer', 'is_nullable': 'YES'}
+{'column_name': 'data_size_bytes', 'data_type': 'integer', 'is_nullable': 'YES'}
+{'column_name': 'error_message', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'user_agent', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'ip_address', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'request_id', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: audit_logs ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'api_key_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'action', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'resource_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'resource_id', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'endpoint', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'status_code', 'data_type': 'bigint', 'is_nullable': 'NO'}
+{'column_name': 'metadata_json', 'data_type': 'json', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: chat_messages ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'session_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'role', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'mode', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'metadata_json', 'data_type': 'json', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: chat_sessions ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'mode', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'title', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'client_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'dataset_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+
+--- TABLE: client_masters ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'client_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'client_website_url', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'ip_address', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'port_no', 'data_type': 'integer', 'is_nullable': 'YES'}
+{'column_name': 'database_access', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'database_master_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'database_type', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'version', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'database_description', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'database_schema', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'allowed_tables', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'security_token', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'instructions', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'last_accessed_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'default_dataset_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+
+--- TABLE: dashboard_items ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'title', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'config', 'data_type': 'json', 'is_nullable': 'YES'}
+{'column_name': 'query_text', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'data_snapshot', 'data_type': 'json', 'is_nullable': 'YES'}
+{'column_name': 'is_pinned', 'data_type': 'boolean', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+
+--- TABLE: data_chatbot_knowledgebase_template_2c195a ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: data_chatbot_knowledgebase_template_eaa33c ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: data_dataset_after_fix_cc9b53 ---
+{'column_name': 'city', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'sales', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: data_ncodesolutions_knowledgebase_15000_rows_f67897 ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'category', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'question', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'answer', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: data_smoke_data_7b7873 ---
+{'column_name': 'name', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'amount', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: data_smoke_data_d4dd96 ---
+{'column_name': 'name', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'amount', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: data_startup_knowledgebase_10000_rows_850648 ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: data_startup_knowledgebase_10000_rows_d8f9c2 ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: data_travel_knowledgebase_1100_rows_b790ea ---
+{'column_name': 'id', 'data_type': 'bigint', 'is_nullable': 'YES'}
+{'column_name': 'content', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'tags', 'data_type': 'text', 'is_nullable': 'YES'}
+
+--- TABLE: database_master ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'db_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'database_url', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'db_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: dataset_permissions ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'dataset_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'api_key_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'can_read', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'can_query', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'granted_by_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: datasets ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'dataset_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'physical_table_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'description', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'access_level', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_by_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'owner_type', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'owner_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'owner_client_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+
+--- TABLE: db_prompts ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'database_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'prompt_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'prompt_template', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: document_chunks ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'document_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'chunk_index', 'data_type': 'integer', 'is_nullable': 'NO'}
+{'column_name': 'text', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'embedding', 'data_type': 'USER-DEFINED', 'is_nullable': 'YES'}
+{'column_name': 'chunk_length', 'data_type': 'integer', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+
+--- TABLE: documents ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'filename', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'file_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'file_path', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'file_size', 'data_type': 'integer', 'is_nullable': 'NO'}
+{'column_name': 'session_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'chunk_count', 'data_type': 'integer', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+{'column_name': 'status', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'dataset_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'uploaded_by_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'uploaded_by_client_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+
+--- TABLE: documents_secure ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'source_document_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'filename', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'file_path', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'access_level', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'status', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'chunk_count', 'data_type': 'bigint', 'is_nullable': 'NO'}
+{'column_name': 'created_by_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: feedback_corrections ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'feedback_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'correction_text', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: internal_db_config ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'database_master_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'database_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'database_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'version', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'description', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'database_schema', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'allowed_tables', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: internal_user_dataset_access ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'dataset_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'can_read', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'can_write', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'is_allowed', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_by', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp without time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp without time zone', 'is_nullable': 'NO'}
+
+--- TABLE: internal_users ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'first_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'last_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'email', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'contact_no', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'designation', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'user_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'password', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'database_master_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'last_login_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES'}
+
+--- TABLE: resource_comments ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'resource_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'resource_id', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'comment_text', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: response_feedback ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'message_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'rating', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'reason', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'metadata_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: shared_resources ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'resource_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'resource_id', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'owner_user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'target_user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: system_prompts ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'prompt_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'prompt_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'prompt_template', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: tenant_eb5272ba_audit_dataset_42791f ---
+{'column_name': 'city', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'sales', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: tenant_eb5272ba_audit_dataset_9bc3b9 ---
+{'column_name': 'city', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'sales', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: tenant_eb5272ba_audit_dataset_f2b64a ---
+{'column_name': 'city', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'sales', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: tenant_eb5272ba_audit_dataset_f3648a ---
+{'column_name': 'city', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'sales', 'data_type': 'bigint', 'is_nullable': 'YES'}
+
+--- TABLE: tenants ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_code', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'tenant_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: user_memory_items ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'profile_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'query_text', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'intent_type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'metadata_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'usage_count', 'data_type': 'integer', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: user_memory_profiles ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'department_context', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'preferred_output_types', 'data_type': 'jsonb', 'is_nullable': 'NO'}
+{'column_name': 'frequent_datasets', 'data_type': 'jsonb', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: user_notifications ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'type', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'title', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'message', 'data_type': 'text', 'is_nullable': 'NO'}
+{'column_name': 'is_read', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'metadata_json', 'data_type': 'jsonb', 'is_nullable': 'YES'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: user_preferences ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'preference_text', 'data_type': 'text', 'is_nullable': 'YES'}
+{'column_name': 'currency_format', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'language', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'ui_theme', 'data_type': 'character varying', 'is_nullable': 'YES'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+
+--- TABLE: users ---
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'tenant_id', 'data_type': 'uuid', 'is_nullable': 'NO'}
+{'column_name': 'internal_user_id', 'data_type': 'uuid', 'is_nullable': 'YES'}
+{'column_name': 'email', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'full_name', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'role', 'data_type': 'character varying', 'is_nullable': 'NO'}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO'}
