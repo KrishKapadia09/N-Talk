@@ -22,6 +22,10 @@ export default function AnalyticsDashboard({ defaultViewType = 'clients' }) {
 
   useEffect(() => {
     fetchAllAnalytics()
+    // Was fetch-once-on-mount only — page looked "static" because nothing
+    // ever refreshed it while you sat on the tab. Poll every 30s instead.
+    const interval = setInterval(fetchAllAnalytics, 30000)
+    return () => clearInterval(interval)
   }, [days])
 
   useEffect(() => {
@@ -408,9 +412,9 @@ export default function AnalyticsDashboard({ defaultViewType = 'clients' }) {
   }
 
   // Calculate success rates
-  const totalRequests = globalStats?.client_stats?.reduce((acc, c) => acc + c.requests, 0) || 12450;
-  const totalSuccess = globalStats?.client_stats?.reduce((acc, c) => acc + c.successful_requests, 0) || 12250;
-  const successRate = totalRequests > 0 ? ((totalSuccess / totalRequests) * 100).toFixed(1) : '98.4';
+  const totalRequests = globalStats?.client_stats?.reduce((acc, c) => acc + c.requests, 0) ?? 0;
+  const totalSuccess = globalStats?.client_stats?.reduce((acc, c) => acc + c.successful_requests, 0) ?? 0;
+  const successRate = totalRequests > 0 ? ((totalSuccess / totalRequests) * 100).toFixed(1) : '0.0';
 
   return (
     <div className="analytics-dashboard-wrapper animate-[fade-in_260ms_ease]">
@@ -439,6 +443,9 @@ export default function AnalyticsDashboard({ defaultViewType = 'clients' }) {
             <option value={60}>Last 60 days</option>
             <option value={90}>Last 90 days</option>
           </select>
+          <button className="btn-secondary" style={{ margin: 0 }} onClick={fetchAllAnalytics} disabled={loading}>
+            {loading ? 'Refreshing...' : '↻ Refresh'}
+          </button>
           <button className="btn-secondary" style={{ margin: 0 }} onClick={fetchErrorLogs}>View Error Logs</button>
         </div>
       </div>
