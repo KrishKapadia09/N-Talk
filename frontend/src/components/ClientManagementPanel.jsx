@@ -56,7 +56,7 @@ export default function ClientManagementPanel() {
       setClients(response.data.data || [])
       setFormError(null)
     } catch (error) {
-      setFormError('Failed to fetch clients: ' + (error.response?.data?.detail || error.message))
+      setFormError('Failed to fetch clients: ' + formatApiError(error))
     } finally {
       setLoading(false)
     }
@@ -77,6 +77,23 @@ export default function ClientManagementPanel() {
     })
   }
 
+  // FastAPI validation errors (422) come back as detail: [{loc, msg, type}, ...],
+  // not a string — string-concatenating that array is what produced the
+  // "Error saving client: [object Object]" message. Handle both shapes.
+  const formatApiError = (error) => {
+    const detail = error.response?.data?.detail
+    if (Array.isArray(detail)) {
+      return detail
+        .map((d) => {
+          const field = Array.isArray(d.loc) ? d.loc[d.loc.length - 1] : d.loc
+          return field ? `${field}: ${d.msg}` : d.msg
+        })
+        .join('; ')
+    }
+    if (typeof detail === 'string') return detail
+    return error.message
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setFormError(null)
@@ -87,6 +104,14 @@ export default function ClientManagementPanel() {
       const submitData = { ...formData }
       if (!submitData.database_access) {
         submitData.database_master_id = ''
+      }
+      // port_no is Optional[int] on the backend — an empty string can't be
+      // coerced to int and Pydantic rejects the whole request with a 422.
+      // Leaving Port Number blank (the common case) was breaking every
+      // client creation. Send null instead of ''.
+      submitData.port_no = submitData.port_no === '' ? null : Number(submitData.port_no)
+      if (!submitData.database_master_id) {
+        submitData.database_master_id = null
       }
 
       if (editingClient) {
@@ -122,7 +147,7 @@ export default function ClientManagementPanel() {
         fetchClients()
       }, 1000)
     } catch (error) {
-      setFormError('Error saving client: ' + (error.response?.data?.detail || error.message))
+      setFormError('Error saving client: ' + formatApiError(error))
     }
   }
 
@@ -161,7 +186,7 @@ export default function ClientManagementPanel() {
         setSuccessMessage('Client deactivated successfully!')
         fetchClients()
       } catch (error) {
-        setFormError('Failed to delete client: ' + (error.response?.data?.detail || error.message))
+        setFormError('Failed to delete client: ' + formatApiError(error))
       }
     }
   }
@@ -175,7 +200,7 @@ export default function ClientManagementPanel() {
         setSuccessMessage('Token regenerated successfully!')
         fetchClients()
       } catch (error) {
-        setFormError('Failed to regenerate token: ' + (error.response?.data?.detail || error.message))
+        setFormError('Failed to regenerate token: ' + formatApiError(error))
       }
     }
   }
